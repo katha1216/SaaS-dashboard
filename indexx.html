@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Dashboard</title>
+
+<link rel="stylesheet" href="stylee.css">
+
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+<h2>Dashboard</h2>
+
+<ul>
+<li onclick="showSection('dashboard')">Dashboard</li>
+<li onclick="showSection('analytics')">Analytics</li>
+<li onclick="showSection('users')">Users</li>
+<li onclick="showSection('settings')">Settings</li>
+</ul>
+
+</div>
+
+
+<!-- Main -->
+<div class="main">
+
+<!-- Dashboard Section -->
+ <div class="dashboard-banner">
+<img src="https://img.freepik.com/free-vector/data-analysis-concept-illustration_114360-8053.jpg">
+</div>
+<div id="dashboard" class="content-section">
+<h2>Dashboard Overview</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<h3>Total Sales</h3>
+<p>$12,300</p>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/847/847969.png">
+<h3>Users</h3>
+<p>1,200</p>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png">
+<h3>Revenue</h3>
+<p>$8,400</p>
+</div>
+
+</div>
+
+
+<!-- Analytics Section -->
+ <div class="analytics-image">
+<img src="https://img.freepik.com/free-vector/business-analytics-concept-illustration_114360-8054.jpg">
+</div>
+<div id="analytics" class="content-section" style="display:none">
+<h2>Analytics</h2>
+
+<div class="charts">
+<div class="chart">
+<canvas id="salesChart"></canvas>
+</div>
+
+<div class="chart">
+<canvas id="userChart"></canvas>
+</div>
+</div>
+
+</div>
+
+
+<!-- Users Section -->
+<div id="users" class="content-section" style="display:none">
+<h2>Users</h2>
+
+<div class="add-user">
+<input type="text" id="name" placeholder="Enter Name">
+<input type="email" id="email" placeholder="Enter Email">
+<select id="status">
+<option>Active</option>
+<option>Inactive</option>
+</select>
+
+<button onclick="addUser()">Add User</button>
+</div>
+
+<table class="user-table" id="userTable">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>John Doe</td>
+<td>john@gmail.com</td>
+<td>Active</td>
+<td><button onclick="deleteUser(this)">Delete</button></td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- Settings Section -->
+<div id="settings" class="content-section" style="display:none">
+<h2>Settings</h2>
+
+<div class="settings-container">
+
+<h3>Profile Settings</h3>
+
+<label>Username</label>
+<input type="text" placeholder="Admin">
+
+<label>Email</label>
+<input type="email" placeholder="admin@gmail.com">
+
+<label>Password</label>
+<input type="password" placeholder="New Password">
+
+
+<h3>Notification Settings</h3>
+
+<label>
+<input type="checkbox" checked> Email Notifications
+</label>
+
+<label>
+<input type="checkbox"> SMS Notifications
+</label>
+
+
+<h3>Appearance</h3>
+
+<label>Theme</label>
+<select>
+<option>Light Mode</option>
+<option>Dark Mode</option>
+</select>
+
+
+<h3>Security</h3>
+
+<label>
+<input type="checkbox"> Two Factor Authentication
+</label>
+
+<label>
+<input type="checkbox" checked> Login Alerts
+</label>
+
+
+<button class="save-btn">Save Changes</button>
+
+</div>
+
+</div>
+
+<!-- Chart JS MUST be here -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Your JS -->
+<script src="script.js"></script>
+
+</body>
+
+</html>
